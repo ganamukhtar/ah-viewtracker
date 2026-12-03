@@ -207,6 +207,16 @@ Until both are set, `/api/verified` answers 503 and nothing else changes.
 
 Uploads do not use up Vercel deploys. Each accepted upload is a commit to the `verified-data` branch, not `main`, and `vercel.json` turns deployments off for that branch (`git.deploymentEnabled`). The API creates the branch from `main` on the first upload. The refresh job reads the branch and puts the totals in `data/snapshot.json`, so the site changes with the refresh's own deploy. Why not `main`: every commit there is a deploy, the refresh already uses about 48 of the Hobby plan's 100 a day, and a build skipped with an "ignored build step" still counts toward that limit. After the first upload, check Vercel → Deployments once to confirm no deployment appeared for `verified-data`.
 
+## Tests & CI
+
+`npm test` runs all three levels; each also runs alone. Nothing in them calls a real outside service.
+
+- `npm run test:unit`: one function at a time (`test/*.test.js`): counting rules, validation, tokens, limits.
+- `npm run test:integration`: parts handing data to each other (`test/integration/`): the upload handler against a mock GitHub, the collector reading the upload, the feed math and the page labels; the refresh code on fixtures.
+- `npm run test:e2e`: a creator's journey (`test/e2e/`): the real server and the real collector run as separate processes against a mock GitHub. Pages load, a token upload is saved, the refresh publishes it, and the site shows the new total and its "verified by owner" labels. It does not open a browser; it runs the same `lib/` functions the page runs.
+
+`.github/workflows/ci.yml` runs these on every pull request and every push to `main`, plus a secret scan (gitleaks) and `npm audit --audit-level=high`. Actions are pinned by commit SHA and the jobs have read-only permissions. The mock GitHub and the fixtures are in `testing/`.
+
 ## Counting rules
 
 - Missing, failed, and unconfigured readings are `null`. Sums skip `null`. They do not become zero.

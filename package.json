@@ -8,9 +8,15 @@
   "scripts": {
     "start": "node server.js",
     "collect": "node collector/run.js",
-    "test": "node --test"
+    "test": "npm run test:unit && npm run test:integration && npm run test:e2e",
+    "test:unit": "node --test test/*.test.js",
+    "test:integration": "node --test test/integration/*.test.js",
+    "test:e2e": "node --test test/e2e/*.test.js"
   },
   "dependencies": {
     "@vercel/blob": "^2.0.0"
+  },
+  "overrides": {
+    "zod": "^4.6.6"
   }
 }
