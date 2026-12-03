@@ -123,9 +123,80 @@ Public pages often show only part of an account's views (Instagram shows a few r
    - `note` (optional): what the number covers, for example a date range
 3. Open a pull request. `npm test` checks every file in `data/verified/`.
 
-Only public reach numbers belong here. Any other field (account IDs, tokens, revenue, income) makes the test fail, so private data cannot slip in. Files starting with `_` are templates and are ignored. Update the file whenever you have a newer number; it is not refreshed automatically.
+Only public reach numbers belong here. Any other field (account IDs, tokens, revenue, income) makes the test fail, so private data cannot slip in. Files starting with `_` are templates and are ignored. Update the file whenever you have a newer number, or let your Claude send it for you (see "For creators: add your verified views" below).
 
 How it is used: each collect copies the files into the snapshot (`verified`), and the feed applies them. A verified number replaces the public reading and any estimate for that platform only; followers, likes, and comments still come from the public read. The home page splits the total into counted, owner-verified, and estimated views, and lists stale sources (a failed read that is showing the last good numbers).
+
+## For creators: add your verified views
+
+Public pages show only part of your views. You can give the tracker your real lifetime totals from your own analytics in three ways. All three end up as the same file, `data/verified/<your id>.json` (your id is your account's `id` in `accounts.json`), and every change is a visible commit.
+
+### (a) The manual way
+
+- Send Gana your numbers (platform, total views, the date you read them, and which app or screen they came from), or
+- copy `data/verified/_template.json`, fill it in as described in "Add your verified totals" above, and open a pull request.
+
+### (b) Turn Insights screenshots into the file with Claude
+
+Take screenshots of your totals, attach them to a Claude chat, and paste this prompt:
+
+```text
+I'm submitting my verified view totals to the America House view tracker. Look at my attached screenshots from Instagram Insights / Meta Business Suite / YouTube Studio / TikTok Analytics and create a JSON file in exactly this format (one entry per platform you can read; skip any you can't): { "handle": "<my account handle>", "note": "Owner-verified totals", "totals": [ { "platform": "instagram | facebook | youtube | tiktok", "views": <whole number, no commas>, "as_of": "<YYYY-MM-DD>", "source": "owner-verified: <app and screen name>", "note": "<the date range the number covers>" } ] } Rules: only use numbers you can actually read in my screenshots, never estimate; views only (no followers, revenue or account IDs); if a screenshot shows a limited date range, say so in the note. Give me the JSON and nothing else.
+```
+
+Check the numbers against your screenshots, then send the JSON to Gana or open a pull request with it. Set `handle` to your id from `accounts.json`.
+
+### (c) The automatic way: your Claude sends your totals every day
+
+Ask Gana for your personal upload token (see (d)). It only works for your own handle. Keep it like a password: never paste it into a chat, a file in a repo, or a screenshot. Store it in your computer's keychain or an environment variable such as `AH_VIEWTRACKER_TOKEN`.
+
+Then give this prompt to your Claude (Claude Code, or Cowork with a scheduled task set to run once a day):
+
+```text
+Once a day, send my owner-verified view totals to the America House view tracker.
+
+1. Read my lifetime view totals ONLY from my own official analytics: the Instagram/Facebook Graph API insights or a Meta Business Suite export, the YouTube Analytics API or a YouTube Studio export, and TikTok's official analytics or export. Never scrape websites, never estimate, never round up, and never use third-party "stats" sites. If you can't read a platform's number from an official source, leave that platform out.
+2. Build this JSON (views only; no followers, revenue, account IDs or tokens):
+   {"handle": "<my id in accounts.json>",
+    "totals": [{"platform": "instagram|facebook|youtube|tiktok|x", "views": <whole number>, "as_of": "<today, YYYY-MM-DD>", "source": "owner-verified: <API or export name>", "note": "<what the number covers, e.g. the date range>"}]}
+3. POST it to https://ah-viewtracker.vercel.app/api/verified with the header "Authorization: Bearer $AH_VIEWTRACKER_TOKEN". Read the token from the environment variable or my keychain. Never print, log, save or show the token, and never put it in a file or a command's output.
+4. If the reply is 200, tell me the totals sent and the commit link. If it is 429, it is too soon since the last update; do nothing. If it is 422, a total dropped more than 20%: show me the old and new numbers and wait for me; if the drop is real, resend with a note saying why. For any other error, show me the error message and stop.
+```
+
+The same call with `curl` (the token is read from an environment variable, not typed into the command):
+
+```bash
+curl -sS -X POST https://ah-viewtracker.vercel.app/api/verified \
+  -H "Authorization: Bearer $AH_VIEWTRACKER_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"handle":"your_id","totals":[{"platform":"youtube","views":18900000,"as_of":"2026-12-03","source":"owner-verified: YouTube Analytics API","note":"Lifetime channel views"}]}'
+```
+
+How the API behaves:
+
+- The body is the same format as the files and is checked by the same rules: unknown fields are rejected, no future dates, `source` is required, `views` is a whole number 0 or more, and only the listed platforms are allowed.
+- Platforms you send replace those entries; platforms you leave out stay as they were. A top-level `note`, if sent, replaces the old one.
+- At most one accepted update per handle every 6 hours (once a day is plenty), and at most 10 requests an hour per handle.
+- If a total is more than 20% lower than the last one, it is refused (422) unless that entry has a new `note` explaining why. This catches typos like a missing zero.
+- Replies: `200` saved (with the commit link), `400` validation errors, `401` missing or wrong token, `403` token belongs to a different handle, `422` drop guard, `429` too soon or too many requests, `503` not set up yet.
+- The site picks up the new file on the next refresh (within about 30 minutes).
+
+### (d) For Gana: create a token and add a creator
+
+1. Make sure the creator's account is in `accounts.json` (its `id` is their handle for uploads).
+2. Run `node scripts/new-creator-token.js <id>`. It prints the token once and the line to add to `VERIFIED_TOKENS_JSON`. The token is never stored anywhere; only its SHA-256 hash is.
+3. In Vercel → Project → Settings → Environment Variables, edit `VERIFIED_TOKENS_JSON` (Production) and add the line, keeping the other entries, for example `{"claytoncuteri":"<hash>","brandon_conceicao":"<hash>"}`. Redeploy so the new value is used.
+4. Send the token to the creator privately (not in a group chat or email thread you share with others).
+5. To revoke a token, remove or replace that creator's entry and redeploy.
+
+One-time setup (two environment variables in Vercel, Production):
+
+| Name | Value |
+| --- | --- |
+| `VERIFIED_TOKENS_JSON` | `{"<id>": "<sha256 hash>", ...}` from the script above |
+| `GITHUB_WRITE_TOKEN` | A fine-grained GitHub personal access token: Resource owner `ganamukhtar`, Repository access "Only select repositories" → `ah-viewtracker`, Permissions → Repository → **Contents: Read and write** (nothing else). Set an expiry and renew it before it ends. |
+
+Until both are set, `/api/verified` answers 503 and nothing else changes. Each accepted upload is a commit to `main`, which also triggers a Vercel deploy; with daily uploads that is one extra deploy per creator per day, on top of the refresh's ~48 (Hobby limit 100).
 
 ## Counting rules
 

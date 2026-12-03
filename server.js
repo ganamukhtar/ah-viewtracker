@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import feed from './api/views-feed.js';
 import collect from './api/collect.js';
+import verified from './api/verified.js';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const port = Number(process.env.PORT || 8741);
@@ -39,6 +40,7 @@ const server = createServer(async (req, res) => {
   try {
     if (url.pathname === '/api/views-feed') return await feed(adapter, adapter);
     if (url.pathname === '/api/collect') return await collect(adapter, adapter);
+    if (url.pathname === '/api/verified') return await verified(req, adapter);
     const route = url.pathname === '/accounts' || url.pathname === '/accounts/' ? '/accounts.html' : url.pathname;
     const requested = decodeURIComponent(route === '/' ? '/index.html' : route);
     const filePath = path.normalize(path.join(root, requested));
