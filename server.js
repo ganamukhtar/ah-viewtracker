@@ -45,6 +45,9 @@ const server = createServer(async (req, res) => {
     const requested = decodeURIComponent(route === '/' ? '/index.html' : route);
     const filePath = path.normalize(path.join(root, requested));
     if (filePath !== root && !filePath.startsWith(root + path.sep)) return send(res, 403, 'Forbidden');
+    // Never serve dotfiles (.env holds the upload and GitHub tokens, .git the history) or node_modules.
+    const parts = path.relative(root, filePath).split(path.sep);
+    if (parts.some((part) => part.startsWith('.') || part === 'node_modules')) return send(res, 404, 'Not found');
     await access(filePath);
     res.setHeader('content-type', types[path.extname(filePath)] || 'application/octet-stream');
     if (path.extname(filePath) === '.html') res.setHeader('cache-control', 'no-cache');

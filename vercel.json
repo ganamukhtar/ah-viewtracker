@@ -1,6 +1,11 @@
 {
   "framework": null,
   "cleanUrls": false,
+  "git": {
+    "deploymentEnabled": {
+      "verified-data": false
+    }
+  },
   "rewrites": [
     { "source": "/accounts", "destination": "/accounts.html" },
     { "source": "/accounts/", "destination": "/accounts.html" }

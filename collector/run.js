@@ -2,23 +2,37 @@ import { loadDotEnv } from '../lib/env.js';
 import { collectAll, loadConfig } from '../lib/build.js';
 import path from 'node:path';
 import { readSnapshot, writeSnapshot } from '../lib/store.js';
-import { loadVerifiedFiles } from '../lib/verified.js';
+import { loadUploadedVerified, loadVerifiedFiles, mergeVerifiedSources } from '../lib/verified.js';
 
 loadDotEnv();
 
 const isDirect = process.argv[1] && process.argv[1].endsWith('run.js');
 
 /**
- * Owner-verified totals from data/verified/*.json are copied into the snapshot,
- * so the feed and the static snapshot both carry them. If the folder is not
- * available (for example inside a serverless bundle), the last stored set is kept.
+ * Owner-verified totals are copied into the snapshot, so the feed and the static snapshot
+ * both carry them. Two sources are joined (the later as_of wins per platform):
+ *   - data/verified/*.json in this checkout (added by pull request). If the folder is not
+ *     available (for example inside a serverless bundle), the last stored set is kept.
+ *   - creator uploads from POST /api/verified, read from the verified-data branch. If a
+ *     read fails, that account's last stored entry is kept. VERIFIED_UPLOADS=0 skips this.
  */
-async function verifiedTotals(config, previous) {
+export async function verifiedTotals(config, previous, { env = process.env, fetchImpl = fetch, dir = path.join(process.cwd(), 'data', 'verified'), log = console.log } = {}) {
   const accountIds = new Set(config.accounts.map((account) => account.id));
-  const { files, problems, missing } = await loadVerifiedFiles(path.join(process.cwd(), 'data', 'verified'), { accountIds });
-  for (const problem of problems) console.log(`Skipped data/verified/${problem.file}: ${problem.errors.join(' ')}`);
-  if (missing) return Array.isArray(previous?.verified) ? previous.verified : [];
-  return files;
+  const stored = Array.isArray(previous?.verified) ? previous.verified : [];
+  const { files, problems, missing } = await loadVerifiedFiles(dir, { accountIds });
+  for (const problem of problems) log(`Skipped data/verified/${problem.file}: ${problem.errors.join(' ')}`);
+  if (missing) return stored;
+  if (env.VERIFIED_UPLOADS === '0') return files;
+  const uploads = await loadUploadedVerified([...accountIds], {
+    repo: env.VERIFIED_REPO || undefined,
+    branch: env.VERIFIED_BRANCH || undefined,
+    accountIds,
+    fetchImpl,
+  });
+  for (const problem of uploads.problems) log(`Skipped uploaded ${problem.file}: ${problem.errors.join(' ')}`);
+  if (uploads.unknown.length) log(`Could not read uploads for ${uploads.unknown.length} account(s); keeping their last stored totals.`);
+  const kept = stored.filter((file) => uploads.unknown.includes(file?.handle) && accountIds.has(file.handle));
+  return mergeVerifiedSources(mergeVerifiedSources(files, kept), uploads.files);
 }
 
 export async function collectAndStore({ env = process.env } = {}) {

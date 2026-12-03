@@ -156,3 +156,82 @@ test('accounts with enabled false are listed but not collected', async () => {
   assert.equal(platformTargets('facebook', optional.platforms.facebook)[0].url, 'https://www.facebook.com/profile.php?id=61596841164364');
   assert.equal(platformTargets('youtube', optional.platforms.youtube).length, 5);
 });
+
+// Creator uploads live on the verified-data branch; the collector reads them over HTTPS.
+function rawHost(filesById, { failing = [] } = {}) {
+  const urls = [];
+  const fetchImpl = async (url) => {
+    urls.push(String(url));
+    const id = decodeURIComponent(String(url).split('/').pop().replace(/\.json$/, ''));
+    if (failing.includes(id)) throw new Error('network down');
+    const hit = filesById[id];
+    if (hit === undefined) return { ok: false, status: 404, text: async () => 'Not Found' };
+    return { ok: true, status: 200, text: async () => (typeof hit === 'string' ? hit : JSON.stringify(hit)) };
+  };
+  return { fetchImpl, urls };
+}
+
+test('uploads are read from the verified-data branch, validated, and bad ones skipped', async () => {
+  const { loadUploadedVerified } = await import('../lib/verified.js');
+  const upload = { handle: 'claytoncuteri', totals: [{ platform: 'instagram', views: 250000000, as_of: '2026-12-03', source: 'owner-verified: Graph API' }] };
+  const host = rawHost({
+    claytoncuteri: upload,
+    broken: '{nope',
+    sneaky: { handle: 'sneaky', access_token: 'x', totals: upload.totals },
+    wrongname: { ...upload, handle: 'claytoncuteri' },
+  }, { failing: ['offline'] });
+  const ids = ['claytoncuteri', 'broken', 'sneaky', 'wrongname', 'offline', 'nothing', '../evil'];
+  const out = await loadUploadedVerified(ids, { fetchImpl: host.fetchImpl, accountIds: new Set(ids), now: NOW });
+  assert.deepEqual(out.files, [upload]);
+  assert.deepEqual(out.unknown, ['offline']);
+  assert.deepEqual(out.problems.map((p) => p.file).sort(), ['broken.json', 'sneaky.json', 'wrongname.json']);
+  assert.equal(host.urls.length, 6); // the unsafe id is never requested
+  assert.ok(host.urls.every((url) => url.startsWith('https://raw.githubusercontent.com/ganamukhtar/ah-viewtracker/verified-data/data/verified/')));
+});
+
+test('uploads and repo files are joined: the later as_of wins per platform, ties go to the upload', async () => {
+  const { mergeVerifiedSources } = await import('../lib/verified.js');
+  const repo = [good(), { handle: 'other', totals: [{ platform: 'youtube', views: 5, as_of: '2026-11-01', source: 'owner-verified: Studio' }] }];
+  const uploads = [{
+    handle: 'claytoncuteri',
+    note: 'Sent by API.',
+    totals: [
+      { platform: 'instagram', views: 250000000, as_of: '2026-12-03', source: 'owner-verified: Graph API' }, // newer: wins
+      { platform: 'facebook', views: 1, as_of: '2026-11-01', source: 'owner-verified: old' }, // older than the repo file: loses
+      { platform: 'youtube', views: 9, as_of: '2026-12-01', source: 'owner-verified: Studio' }, // only in the upload
+    ],
+  }, { handle: 'newcomer', totals: [{ platform: 'tiktok', views: 7, as_of: '2026-12-02', source: 'owner-verified: TikTok' }] }];
+  const merged = mergeVerifiedSources(repo, uploads);
+  assert.deepEqual(merged.map((file) => file.handle), ['claytoncuteri', 'newcomer', 'other']);
+  const clayton = Object.fromEntries(merged[0].totals.map((t) => [t.platform, t.views]));
+  assert.deepEqual(clayton, { instagram: 250000000, facebook: 70100000, youtube: 9 });
+  assert.equal(merged[0].note, 'Sent by API.');
+  assert.equal(validateVerifiedFile(merged[0], { handle: 'claytoncuteri', now: NOW }).ok, true);
+  const tie = mergeVerifiedSources([good()], [{ handle: 'claytoncuteri', totals: [{ ...good().totals[0], views: 3 }] }]);
+  assert.equal(tie[0].totals.find((t) => t.platform === 'instagram').views, 3);
+  assert.deepEqual(mergeVerifiedSources(repo, []), [...repo].sort((a, b) => a.handle.localeCompare(b.handle)));
+});
+
+test('collector: a failed upload read keeps that account\'s last stored totals; VERIFIED_UPLOADS=0 skips the read', async () => {
+  const { verifiedTotals } = await import('../collector/run.js');
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'verified-collect-'));
+  await writeFile(path.join(dir, 'claytoncuteri.json'), JSON.stringify(good()));
+  const config = { accounts: [{ id: 'claytoncuteri' }, { id: 'brandon' }] };
+  const lastBrandon = { handle: 'brandon', totals: [{ platform: 'youtube', views: 44, as_of: '2026-12-01', source: 'owner-verified: Studio' }] };
+  const previous = { verified: [lastBrandon, { handle: 'removed_account', totals: lastBrandon.totals }] };
+  const upload = { handle: 'claytoncuteri', totals: [{ platform: 'instagram', views: 250000000, as_of: '2026-12-03', source: 'owner-verified: Graph API' }] };
+  const logs = [];
+  const host = rawHost({ claytoncuteri: upload }, { failing: ['brandon'] });
+  const out = await verifiedTotals(config, previous, { env: {}, fetchImpl: host.fetchImpl, dir, log: (line) => logs.push(line) });
+  assert.deepEqual(out.map((file) => file.handle), ['brandon', 'claytoncuteri']);
+  assert.equal(out[0].totals[0].views, 44);
+  assert.equal(out[1].totals.find((t) => t.platform === 'instagram').views, 250000000);
+  assert.equal(out[1].totals.find((t) => t.platform === 'facebook').views, 70100000);
+  assert.match(logs.join('\n'), /Could not read uploads for 1 account/);
+  const off = rawHost({ claytoncuteri: upload });
+  const local = await verifiedTotals(config, previous, { env: { VERIFIED_UPLOADS: '0' }, fetchImpl: off.fetchImpl, dir, log: () => {} });
+  assert.equal(off.urls.length, 0);
+  assert.deepEqual(local, [good()]);
+  // No data/verified folder (serverless bundle): the stored set is kept as before.
+  assert.deepEqual(await verifiedTotals(config, previous, { env: {}, fetchImpl: off.fetchImpl, dir: path.join(dir, 'missing'), log: () => {} }), previous.verified);
+});

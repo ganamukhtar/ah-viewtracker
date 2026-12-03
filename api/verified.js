@@ -3,7 +3,7 @@
 import { loadDotEnv } from '../lib/env.js';
 import { validateVerifiedFile } from '../lib/verified.js';
 import {
-  HANDLE_RE, MAX_BODY_BYTES, UPDATE_GAP_MS, authenticate, createRateLimiter, decreaseProblems, githubStore, mergeUpdate, parseTokens,
+  BASE_BRANCH, DATA_BRANCH, DEFAULT_REPO, HANDLE_RE, MAX_BODY_BYTES, UPDATE_GAP_MS, authenticate, createRateLimiter, decreaseProblems, githubStore, mergeUpdate, parseTokens,
 } from '../lib/verified-api.js';
 
 loadDotEnv();
@@ -42,10 +42,10 @@ async function readBody(req) {
   }
   if (Buffer.isBuffer(body)) body = body.toString('utf8');
   if (typeof body === 'string') {
-    if (body.length > MAX_BODY_BYTES) throw new BodyError('The body is too large.');
+    if (Buffer.byteLength(body, 'utf8') > MAX_BODY_BYTES) throw new BodyError('The body is too large.');
     try { body = JSON.parse(body); } catch { throw new BodyError('The body must be valid JSON.'); }
   }
-  if (body && typeof body === 'object' && JSON.stringify(body).length > MAX_BODY_BYTES) throw new BodyError('The body is too large.');
+  if (body && typeof body === 'object' && Buffer.byteLength(JSON.stringify(body), 'utf8') > MAX_BODY_BYTES) throw new BodyError('The body is too large.');
   return body;
 }
 
@@ -56,6 +56,7 @@ export function createVerifiedHandler({
   now = () => Date.now(),
   handleLimiter = createRateLimiter({ limit: 10 }),
   failLimiter = createRateLimiter({ limit: 30 }),
+  log = (line) => console.error(line),
 } = {}) {
   return async function handler(req, res) {
     if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' }, { allow: 'POST' });
@@ -67,8 +68,7 @@ export function createVerifiedHandler({
     try {
       data = await readBody(req);
     } catch (error) {
-      if (error instanceof BodyError) return reply(res, 400, { error: error.message });
-      throw error;
+      return reply(res, 400, { error: error instanceof BodyError ? error.message : 'The body could not be read.' });
     }
     const handle = data && typeof data === 'object' && !Array.isArray(data) ? data.handle : undefined;
     if (typeof handle !== 'string' || !HANDLE_RE.test(handle)) return reply(res, 400, { error: 'handle is required and must be your account id from accounts.json.' });
@@ -88,8 +88,9 @@ export function createVerifiedHandler({
 
     const store = githubStore({
       token: env.GITHUB_WRITE_TOKEN,
-      repo: env.VERIFIED_REPO || 'ganamukhtar/ah-viewtracker',
-      branch: env.VERIFIED_BRANCH || 'main',
+      repo: env.VERIFIED_REPO || DEFAULT_REPO,
+      branch: env.VERIFIED_BRANCH || DATA_BRANCH,
+      baseBranch: BASE_BRANCH,
       fetchImpl,
     });
     try {
@@ -113,6 +114,8 @@ export function createVerifiedHandler({
         message: 'Saved. The site picks it up on the next refresh (within about 30 minutes).',
       });
     } catch (error) {
+      // Our own short messages only (a status code); never the token, headers, or GitHub's reply.
+      log(`[verified] save failed for ${handle}: ${String(error?.message || 'unknown error').slice(0, 120)}`);
       return reply(res, 502, { error: 'Could not save to the repository right now. Try again later.' });
     }
   };

@@ -125,11 +125,11 @@ Public pages often show only part of an account's views (Instagram shows a few r
 
 Only public reach numbers belong here. Any other field (account IDs, tokens, revenue, income) makes the test fail, so private data cannot slip in. Files starting with `_` are templates and are ignored. Update the file whenever you have a newer number, or let your Claude send it for you (see "For creators: add your verified views" below).
 
-How it is used: each collect copies the files into the snapshot (`verified`), and the feed applies them. A verified number replaces the public reading and any estimate for that platform only; followers, likes, and comments still come from the public read. The home page splits the total into counted, owner-verified, and estimated views, and lists stale sources (a failed read that is showing the last good numbers).
+How it is used: each collect copies the files, plus any totals creators sent through the API (the `verified-data` branch), into the snapshot (`verified`), and the feed applies them. A verified number replaces the public reading and any estimate for that platform only; followers, likes, and comments still come from the public read. The home page splits the total into counted, owner-verified, and estimated views, and lists stale sources (a failed read that is showing the last good numbers).
 
 ## For creators: add your verified views
 
-Public pages show only part of your views. You can give the tracker your real lifetime totals from your own analytics in three ways. All three end up as the same file, `data/verified/<your id>.json` (your id is your account's `id` in `accounts.json`), and every change is a visible commit.
+Public pages show only part of your views. You can give the tracker your real lifetime totals from your own analytics in three ways. All three end up as the same file, `data/verified/<your id>.json` (your id is your account's `id` in `accounts.json`), and every change is a visible commit. Files added by pull request are on `main`; totals sent through the API are on the `verified-data` branch. Whatever you send is public (the numbers, your notes, and any proof link), so put nothing private in it.
 
 ### (a) The manual way
 
@@ -148,7 +148,12 @@ Check the numbers against your screenshots, then send the JSON to Gana or open a
 
 ### (c) The automatic way: your Claude sends your totals every day
 
-Ask Gana for your personal upload token (see (d)). It only works for your own handle. Keep it like a password: never paste it into a chat, a file in a repo, or a screenshot. Store it in your computer's keychain or an environment variable such as `AH_VIEWTRACKER_TOKEN`.
+Ask Gana for your personal upload token (see (d)). It only works for your own handle. Keep it like a password:
+
+- Store it in your computer's keychain or password manager, or in an environment variable such as `AH_VIEWTRACKER_TOKEN` that is set outside any project folder.
+- Never put it in a chat, a prompt, a scheduled task's instructions, a screenshot, a URL, the JSON you send, or any file inside a git repo. That includes `.env` files and shell profiles (`.zshrc`, dotfiles) that you commit or sync. This repo is public, and so is everything uploaded to it.
+- It goes in one place only when used: the `Authorization` header of the request to `https://ah-viewtracker.vercel.app/api/verified`. Never send it to any other address.
+- If it may have leaked, tell Gana. She replaces it in a minute, and the old one stops working.
 
 Then give this prompt to your Claude (Claude Code, or Cowork with a scheduled task set to run once a day):
 
@@ -159,7 +164,7 @@ Once a day, send my owner-verified view totals to the America House view tracker
 2. Build this JSON (views only; no followers, revenue, account IDs or tokens):
    {"handle": "<my id in accounts.json>",
     "totals": [{"platform": "instagram|facebook|youtube|tiktok|x", "views": <whole number>, "as_of": "<today, YYYY-MM-DD>", "source": "owner-verified: <API or export name>", "note": "<what the number covers, e.g. the date range>"}]}
-3. POST it to https://ah-viewtracker.vercel.app/api/verified with the header "Authorization: Bearer $AH_VIEWTRACKER_TOKEN". Read the token from the environment variable or my keychain. Never print, log, save or show the token, and never put it in a file or a command's output.
+3. POST it to https://ah-viewtracker.vercel.app/api/verified with the header "Authorization: Bearer $AH_VIEWTRACKER_TOKEN". Read the token from the environment variable or my keychain. Never print, log, save or show the token, never put it in a file, a URL, the JSON body or a command's output, and never send it to any address other than https://ah-viewtracker.vercel.app. If the token is missing, stop and tell me; do not ask me to paste it into this chat.
 4. If the reply is 200, tell me the totals sent and the commit link. If it is 429, it is too soon since the last update; do nothing. If it is 422, a total dropped more than 20%: show me the old and new numbers and wait for me; if the drop is real, resend with a note saying why. For any other error, show me the error message and stop.
 ```
 
@@ -179,24 +184,28 @@ How the API behaves:
 - At most one accepted update per handle every 6 hours (once a day is plenty), and at most 10 requests an hour per handle.
 - If a total is more than 20% lower than the last one, it is refused (422) unless that entry has a new `note` explaining why. This catches typos like a missing zero.
 - Replies: `200` saved (with the commit link), `400` validation errors, `401` missing or wrong token, `403` token belongs to a different handle, `422` drop guard, `429` too soon or too many requests, `503` not set up yet.
-- The site picks up the new file on the next refresh (within about 30 minutes).
+- Accepted totals are saved as a commit on the `verified-data` branch. The site picks them up on the next refresh (within about 30 minutes). Per platform, the entry with the later `as_of` date is used if a file on `main` also has one.
+- The body can be at most 10 KB.
 
 ### (d) For Gana: create a token and add a creator
 
 1. Make sure the creator's account is in `accounts.json` (its `id` is their handle for uploads).
 2. Run `node scripts/new-creator-token.js <id>`. It prints the token once and the line to add to `VERIFIED_TOKENS_JSON`. The token is never stored anywhere; only its SHA-256 hash is.
 3. In Vercel → Project → Settings → Environment Variables, edit `VERIFIED_TOKENS_JSON` (Production) and add the line, keeping the other entries, for example `{"claytoncuteri":"<hash>","brandon_conceicao":"<hash>"}`. Redeploy so the new value is used.
-4. Send the token to the creator privately (not in a group chat or email thread you share with others).
+4. Send the token to the creator privately (not in a group chat or email thread you share with others), then clear it from your terminal. Never put a token, or `VERIFIED_TOKENS_JSON`, in this repo, an issue or a pull request.
 5. To revoke a token, remove or replace that creator's entry and redeploy.
+6. To correct or undo an upload, edit or revert the file on the `verified-data` branch (GitHub → branch `verified-data` → `data/verified/<id>.json`).
 
 One-time setup (two environment variables in Vercel, Production):
 
 | Name | Value |
 | --- | --- |
 | `VERIFIED_TOKENS_JSON` | `{"<id>": "<sha256 hash>", ...}` from the script above |
-| `GITHUB_WRITE_TOKEN` | A fine-grained GitHub personal access token: Resource owner `ganamukhtar`, Repository access "Only select repositories" → `ah-viewtracker`, Permissions → Repository → **Contents: Read and write** (nothing else). Set an expiry and renew it before it ends. |
+| `GITHUB_WRITE_TOKEN` | A fine-grained GitHub personal access token: Resource owner `ganamukhtar`, Repository access "Only select repositories" → `ah-viewtracker`, Permissions → Repository → **Contents: Read and write** (nothing else). Set an expiry and renew it before it ends. Mark it **Sensitive** in Vercel. |
 
-Until both are set, `/api/verified` answers 503 and nothing else changes. Each accepted upload is a commit to `main`, which also triggers a Vercel deploy; with daily uploads that is one extra deploy per creator per day, on top of the refresh's ~48 (Hobby limit 100).
+Until both are set, `/api/verified` answers 503 and nothing else changes.
+
+Uploads do not use up Vercel deploys. Each accepted upload is a commit to the `verified-data` branch, not `main`, and `vercel.json` turns deployments off for that branch (`git.deploymentEnabled`). The API creates the branch from `main` on the first upload. The refresh job reads the branch and puts the totals in `data/snapshot.json`, so the site changes with the refresh's own deploy. Why not `main`: every commit there is a deploy, the refresh already uses about 48 of the Hobby plan's 100 a day, and a build skipped with an "ignored build step" still counts toward that limit. After the first upload, check Vercel → Deployments once to confirm no deployment appeared for `verified-data`.
 
 ## Counting rules
 
