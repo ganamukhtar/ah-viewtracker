@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-08T01:57:41.459Z",
-  "snapshotUpdatedAt": "2026-12-08T01:57:41.459Z",
+  "checkedAt": "2026-12-08T03:00:12.907Z",
+  "snapshotUpdatedAt": "2026-12-08T03:00:12.907Z",
   "feedMode": "published",
   "meaning": "Recorded views, likes, comments, and followers. Not unique people. A missing or unconnected platform is left out of every total and is never stored as zero. Partial view counts are real sums of the public posts that were readable, not lifetime totals. The live estimate, when shown, adds the measured growth rate to the last recorded total and is not itself an observation.",
   "collectors": {
@@ -71,6 +71,7 @@
     "claytoncuteri instagram: Instagram HTTP 429",
     "claytoncuteri youtube: YouTube channel not found",
     "prophetnode instagram: Instagram HTTP 429",
+    "prophetnode x: User not found",
     "talktometaylor instagram: Instagram HTTP 429",
     "robnelsonlive instagram: Instagram HTTP 429",
     "ganadelrey instagram: Instagram HTTP 429",
@@ -89,12 +90,12 @@
   "projection": {
     "version": 1,
     "cohort": "all accounts, all platforms",
-    "recorded": 71320417,
-    "perSecond": 1.1199303023402132,
-    "anchorAt": "2026-12-08T01:57:41.459Z",
-    "basis": "Average play rate of recent public videos, used until two snapshots show growth.",
-    "basisStart": "2026-12-08T00:28:26.288Z",
-    "basisEnd": "2026-12-08T01:57:41.459Z"
+    "recorded": 71320999,
+    "perSecond": 0.15514009523789216,
+    "anchorAt": "2026-12-08T03:00:12.907Z",
+    "basis": "Latest recorded view total minus the prior snapshot, divided by elapsed seconds.",
+    "basisStart": "2026-12-08T01:57:41.459Z",
+    "basisEnd": "2026-12-08T03:00:12.907Z"
   },
   "accounts": [
     {
@@ -120,9 +121,9 @@
           "recentLikes": null,
           "recentComments": null,
           "recentNote": null,
-          "viewsPerSecond": 0.004170183958249244,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "viewsPerSecond": 0.004161658018771012,
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "tiktok-public-profile+ytdlp",
           "error": null,
           "links": [
@@ -150,7 +151,7 @@
           "recentNote": "Engagement summed across 6 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-12-05T14:15:28.219Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-public-profile",
           "error": "Instagram HTTP 429",
           "posts": 16,
@@ -210,8 +211,8 @@
           "recentComments": null,
           "recentNote": null,
           "viewsPerSecond": null,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "youtube-public-page",
           "error": null,
           "links": [
@@ -248,7 +249,7 @@
           "recentNote": "Engagement summed across 1 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 1,
@@ -293,7 +294,7 @@
           "recentNote": "Engagement summed across 6 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-28T22:47:15.033Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-public-profile",
           "error": "Instagram HTTP 429",
           "posts": 7,
@@ -363,7 +364,7 @@
           "recentNote": "Engagement summed across 6 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-28T22:47:15.033Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-public-profile",
           "error": "Instagram HTTP 429",
           "posts": 9,
@@ -433,7 +434,7 @@
           "recentNote": "Engagement summed across 2 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 2,
@@ -483,7 +484,7 @@
           "recentNote": "Engagement summed across 4 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 4,
@@ -543,7 +544,7 @@
           "recentNote": "Instagram engagement covers the 0 posts in the public profile preview.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 0,
@@ -581,7 +582,7 @@
           "recentNote": "Engagement summed across 1 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 1,
@@ -626,7 +627,7 @@
           "recentNote": "Engagement summed across 3 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 3,
@@ -681,7 +682,7 @@
           "recentNote": "Engagement summed across 1 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "links": [
@@ -726,7 +727,7 @@
           "recentNote": "Engagement summed across 1 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 1,
@@ -771,7 +772,7 @@
           "recentNote": "Engagement summed across 5 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 5,
@@ -836,7 +837,7 @@
           "recentNote": "Engagement summed across 5 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 5,
@@ -901,7 +902,7 @@
           "recentNote": "Engagement summed across 5 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 5,
@@ -966,7 +967,7 @@
           "recentNote": "Engagement summed across 4 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 4,
@@ -1026,7 +1027,7 @@
           "recentNote": "Engagement summed across 6 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 15,
@@ -1096,7 +1097,7 @@
           "recentNote": "Engagement summed across 3 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 3,
@@ -1151,7 +1152,7 @@
           "recentNote": "Engagement summed across 6 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "links": [
@@ -1221,7 +1222,7 @@
           "recentNote": "Engagement summed across 2 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "links": [
@@ -1269,9 +1270,9 @@
           "recentLikes": null,
           "recentComments": null,
           "recentNote": null,
-          "viewsPerSecond": 0.00013684044945906258,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "viewsPerSecond": 0.00013635936094454721,
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "tiktok-public-profile+ytdlp",
           "error": null,
           "links": [
@@ -1299,7 +1300,7 @@
           "recentNote": "Engagement summed across 6 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 39,
@@ -1369,7 +1370,7 @@
           "recentNote": "Engagement summed across 1 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "links": [
@@ -1414,7 +1415,7 @@
           "recentNote": "Instagram engagement covers the 0 posts in the public profile preview.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "links": [
@@ -1452,7 +1453,7 @@
           "recentNote": "Instagram engagement covers the 0 posts in the public profile preview.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "links": [
@@ -1488,9 +1489,9 @@
           "recentLikes": null,
           "recentComments": null,
           "recentNote": null,
-          "viewsPerSecond": 0.00030459555375805065,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "viewsPerSecond": 0.00030390795088225766,
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "tiktok-public-profile+ytdlp",
           "error": null,
           "links": [
@@ -1518,7 +1519,7 @@
           "recentNote": "Engagement summed across 6 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 11,
@@ -1588,7 +1589,7 @@
           "recentNote": "Engagement summed across 6 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "links": [
@@ -1656,7 +1657,7 @@
           "recentNote": "Engagement summed across 6 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 7,
@@ -1720,7 +1721,7 @@
           "recentNote": "Engagement summed across 3 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 3,
@@ -1775,7 +1776,7 @@
           "recentNote": "Engagement summed across 4 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 4,
@@ -1833,9 +1834,9 @@
           "recentLikes": null,
           "recentComments": null,
           "recentNote": null,
-          "viewsPerSecond": 0.00008105931058456509,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "viewsPerSecond": 0.00008088536188088662,
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "tiktok-public-profile+ytdlp",
           "error": null,
           "links": [
@@ -1863,7 +1864,7 @@
           "recentNote": "Engagement summed across 6 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 14,
@@ -1923,8 +1924,8 @@
           "recentComments": null,
           "recentNote": null,
           "viewsPerSecond": null,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "youtube-public-page",
           "error": null,
           "links": [
@@ -1951,8 +1952,8 @@
           "recentComments": null,
           "recentNote": null,
           "viewsPerSecond": null,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "x-public-profile",
           "error": null,
           "links": [
@@ -1975,9 +1976,9 @@
           "handle": "americahousedc",
           "url": "https://www.tiktok.com/@americahousedc",
           "status": "available",
-          "views": 138137,
-          "likes": 7330,
-          "comments": 835,
+          "views": 138374,
+          "likes": 7331,
+          "comments": 834,
           "followers": 1450,
           "viewsComplete": true,
           "viewsCounted": 57,
@@ -1987,9 +1988,9 @@
           "recentLikes": null,
           "recentComments": null,
           "recentNote": null,
-          "viewsPerSecond": 0.21911525284180805,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "viewsPerSecond": 0.21787575444714802,
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "tiktok-public-profile+ytdlp",
           "error": null,
           "links": [
@@ -2017,7 +2018,7 @@
           "recentNote": "Engagement summed across 6 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 44,
@@ -2077,8 +2078,8 @@
           "recentComments": null,
           "recentNote": null,
           "viewsPerSecond": null,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "youtube-public-page",
           "error": null,
           "links": [
@@ -2105,8 +2106,8 @@
           "recentComments": null,
           "recentNote": null,
           "viewsPerSecond": null,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "x-public-profile",
           "error": null,
           "links": [
@@ -2142,8 +2143,8 @@
           "recentComments": null,
           "recentNote": null,
           "viewsPerSecond": null,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "tiktok-public-profile",
           "error": null,
           "links": [
@@ -2171,7 +2172,7 @@
           "recentNote": "Engagement summed across 6 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 12,
@@ -2241,7 +2242,7 @@
           "recentNote": "Engagement summed across 4 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "links": [
@@ -2301,7 +2302,7 @@
           "recentNote": "Engagement summed across 6 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "links": [
@@ -2371,7 +2372,7 @@
           "recentNote": "Engagement summed across 6 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "links": [
@@ -2441,7 +2442,7 @@
           "recentNote": "Engagement summed across 6 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "links": [
@@ -2511,7 +2512,7 @@
           "recentNote": "Engagement summed across 3 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "links": [
@@ -2566,7 +2567,7 @@
           "recentNote": "Engagement summed across 6 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "links": [
@@ -2635,8 +2636,8 @@
           "recentComments": null,
           "recentNote": null,
           "viewsPerSecond": null,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "tiktok-public-profile",
           "error": null,
           "links": [
@@ -2672,8 +2673,8 @@
           "recentComments": null,
           "recentNote": null,
           "viewsPerSecond": null,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "tiktok-public-profile",
           "error": null,
           "links": [
@@ -2701,7 +2702,7 @@
           "recentNote": "Engagement summed across 6 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 34,
@@ -2755,8 +2756,8 @@
           "recentComments": null,
           "recentNote": null,
           "viewsPerSecond": null,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "facebook-public-page",
           "error": null,
           "links": [
@@ -2779,9 +2780,9 @@
           "handle": "masteryourmind963",
           "url": "https://www.tiktok.com/@masteryourmind963",
           "status": "available",
-          "views": 1197931,
+          "views": 1198261,
           "likes": 135900,
-          "comments": 4811,
+          "comments": 4813,
           "followers": 12800,
           "viewsComplete": true,
           "viewsCounted": 65,
@@ -2791,9 +2792,9 @@
           "recentLikes": null,
           "recentComments": null,
           "recentNote": null,
-          "viewsPerSecond": 0.5923687971408245,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "viewsPerSecond": 0.5870199361741599,
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "tiktok-public-profile+ytdlp",
           "error": null,
           "links": [
@@ -2821,7 +2822,7 @@
           "recentNote": "Engagement summed across 7 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 372,
@@ -2874,7 +2875,7 @@
           "url": "https://www.youtube.com/@BrandonLConceicao",
           "status": "available",
           "views": 2537002,
-          "likes": 100752,
+          "likes": 100852,
           "comments": null,
           "followers": 20300,
           "viewsComplete": true,
@@ -2884,10 +2885,10 @@
           "viewsNote": "Lifetime channel views from the public channel page.",
           "recentLikes": null,
           "recentComments": null,
-          "recentNote": "Public YouTube likes recorded across 308 distinct uploads. Some readings may be older than the latest channel check.",
+          "recentNote": "Public YouTube likes recorded across 309 distinct uploads. Some readings may be older than the latest channel check.",
           "viewsPerSecond": null,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "youtube-public-page",
           "error": null,
           "links": [
@@ -2934,7 +2935,7 @@
               "checked": "2026-12-07T02:47:57.010Z"
             },
             "1CUzZLFAGjE": {
-              "checked": "2026-12-06T11:57:34.614Z",
+              "checked": "2026-12-08T03:04:52.559Z",
               "likes": 112
             },
             "1RR-2J6YTbw": {
@@ -3958,7 +3959,7 @@
             },
             "nGlJgv0UE6I": {
               "likes": 362,
-              "checked": "2026-12-06T11:01:16.829Z"
+              "checked": "2026-12-08T03:04:52.559Z"
             },
             "nHqlFWcD_Zc": {
               "likes": 170,
@@ -3966,7 +3967,7 @@
             },
             "nL2dok39fjM": {
               "likes": 196,
-              "checked": "2026-12-06T11:57:34.614Z"
+              "checked": "2026-12-08T03:04:52.559Z"
             },
             "nMFOkrKVtqI": {
               "checked": "2026-12-06T20:59:22.359Z"
@@ -3979,15 +3980,15 @@
               "checked": "2026-12-06T21:57:39.325Z"
             },
             "o0jcpHAoZoM": {
-              "likes": 29,
-              "checked": "2026-12-06T11:57:34.614Z"
+              "likes": 30,
+              "checked": "2026-12-08T03:04:52.559Z"
             },
             "o4AlhKk64Qg": {
               "checked": "2026-12-06T21:57:39.325Z"
             },
             "o6_AmlBoJrg": {
               "likes": 73,
-              "checked": "2026-12-06T11:57:34.614Z"
+              "checked": "2026-12-08T03:04:52.559Z"
             },
             "oJq9rfPOg3E": {
               "checked": "2026-12-06T21:57:39.325Z"
@@ -3997,27 +3998,27 @@
               "checked": "2026-12-06T18:59:11.064Z"
             },
             "obAHU9eP31w": {
-              "likes": 12,
-              "checked": "2026-12-06T11:57:34.614Z"
+              "likes": 13,
+              "checked": "2026-12-08T03:04:52.559Z"
             },
             "obuTAoKdJxc": {
               "checked": "2026-12-06T21:57:39.325Z"
             },
             "omCY_JPRKT0": {
               "likes": 36,
-              "checked": "2026-12-06T11:57:34.614Z"
+              "checked": "2026-12-08T03:04:52.559Z"
             },
             "p-x3JAK2dy0": {
               "likes": 17,
-              "checked": "2026-12-06T11:57:34.614Z"
+              "checked": "2026-12-08T03:04:52.559Z"
             },
             "p8vCKDeOU28": {
               "likes": 30,
-              "checked": "2026-12-06T11:57:34.614Z"
+              "checked": "2026-12-08T03:04:52.559Z"
             },
             "pbwmcNUHPKU": {
               "likes": 39,
-              "checked": "2026-12-06T11:57:34.614Z"
+              "checked": "2026-12-08T03:04:52.559Z"
             },
             "phecTb4Kvwo": {
               "checked": "2026-12-06T21:57:39.325Z"
@@ -4110,7 +4111,7 @@
               "likes": 7
             },
             "u1HCLSa2LIA": {
-              "checked": "2026-12-06T11:57:34.614Z",
+              "checked": "2026-12-08T03:04:52.559Z",
               "likes": 48
             },
             "u8lyih0JC-g": {
@@ -4291,7 +4292,8 @@
               "checked": "2026-12-08T00:33:51.957Z"
             },
             "qoEw9x_ObIk": {
-              "checked": "2026-12-06T11:57:34.614Z"
+              "checked": "2026-12-08T03:04:52.559Z",
+              "likes": 98
             },
             "FYs3KdnVztk": {
               "checked": "2026-12-06T23:54:23.572Z",
@@ -4333,7 +4335,7 @@
           "views": null,
           "likes": null,
           "comments": null,
-          "followers": 409248,
+          "followers": 409316,
           "viewsComplete": null,
           "viewsCounted": null,
           "viewsListed": null,
@@ -4343,8 +4345,8 @@
           "recentComments": null,
           "recentNote": null,
           "viewsPerSecond": null,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "facebook-public-page",
           "error": null,
           "links": [
@@ -4367,21 +4369,21 @@
           "handle": "portiarasoleil",
           "url": "https://www.tiktok.com/@portiarasoleil",
           "status": "partial",
-          "views": 1963442,
-          "likes": 156600,
-          "comments": 15090,
+          "views": 1963449,
+          "likes": 156700,
+          "comments": 15649,
           "followers": 11800,
           "viewsComplete": false,
           "viewsCounted": 1415,
-          "viewsListed": 1367,
+          "viewsListed": 1368,
           "viewsMethod": "sum_of_all_public_videos",
           "viewsNote": "Sum of play counts on 1415 unique public videos. Not an estimate.",
           "recentLikes": null,
           "recentComments": null,
           "recentNote": null,
-          "viewsPerSecond": 0.0005398870595773068,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "viewsPerSecond": 0.0005364487031064111,
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "tiktok-public-profile+ytdlp",
           "error": null,
           "links": [
@@ -4409,7 +4411,7 @@
           "recentNote": "Engagement summed across 6 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 309,
@@ -4470,7 +4472,7 @@
           "recentNote": null,
           "viewsPerSecond": null,
           "observedAt": null,
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": null,
           "error": "Facebook page had no public follower or like count",
           "links": [
@@ -4493,7 +4495,7 @@
           "handle": "claytoncuterii",
           "url": "https://www.tiktok.com/@claytoncuterii",
           "status": "partial",
-          "views": 9073,
+          "views": 9078,
           "likes": 13600,
           "comments": 0,
           "followers": 10600,
@@ -4505,9 +4507,9 @@
           "recentLikes": null,
           "recentComments": null,
           "recentNote": null,
-          "viewsPerSecond": 0.000025365883564347194,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "viewsPerSecond": 0.000025387976285251348,
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "tiktok-public-profile+ytdlp",
           "error": null,
           "links": [
@@ -4535,7 +4537,7 @@
           "recentNote": "Engagement summed across 7 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 1065,
@@ -4599,8 +4601,8 @@
           "recentComments": null,
           "recentNote": null,
           "viewsPerSecond": null,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "youtube-public-page",
           "error": null,
           "links": [
@@ -4631,8 +4633,8 @@
           "recentComments": null,
           "recentNote": null,
           "viewsPerSecond": null,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "x-public-profile",
           "error": null,
           "links": [
@@ -4649,7 +4651,7 @@
           "views": null,
           "likes": null,
           "comments": null,
-          "followers": 918039,
+          "followers": 918269,
           "viewsComplete": null,
           "viewsCounted": null,
           "viewsListed": null,
@@ -4659,8 +4661,8 @@
           "recentComments": null,
           "recentNote": null,
           "viewsPerSecond": null,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "facebook-public-page",
           "error": null,
           "links": [
@@ -4701,7 +4703,7 @@
           "recentNote": "Instagram engagement covers the 0 posts in the public profile preview.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 0,
@@ -4719,7 +4721,7 @@
           "views": 504024,
           "likes": null,
           "comments": null,
-          "followers": 894,
+          "followers": 893,
           "viewsComplete": true,
           "viewsCounted": null,
           "viewsListed": 1628,
@@ -4729,8 +4731,8 @@
           "recentComments": null,
           "recentNote": null,
           "viewsPerSecond": null,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "youtube-public-page",
           "error": null,
           "links": [
@@ -4743,7 +4745,7 @@
         "x": {
           "handle": "Prophetnode",
           "url": "https://x.com/Prophetnode",
-          "status": "available",
+          "status": "stale",
           "views": null,
           "likes": null,
           "comments": null,
@@ -4758,9 +4760,9 @@
           "recentNote": null,
           "viewsPerSecond": null,
           "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "x-public-profile",
-          "error": null,
+          "error": "User not found",
           "links": [
             {
               "handle": "Prophetnode",
@@ -4794,8 +4796,8 @@
           "recentComments": null,
           "recentNote": null,
           "viewsPerSecond": 0.010193189017754503,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "tiktok-public-profile+ytdlp",
           "error": null,
           "links": [
@@ -4823,7 +4825,7 @@
           "recentNote": "Engagement summed across 6 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 889,
@@ -4882,8 +4884,8 @@
           "recentComments": null,
           "recentNote": null,
           "viewsPerSecond": null,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "youtube-public-page",
           "error": null,
           "links": [
@@ -4908,8 +4910,8 @@
           "status": "available",
           "views": 1875220,
           "likes": 180100,
-          "comments": 495,
-          "followers": 9492,
+          "comments": 520,
+          "followers": 9491,
           "viewsComplete": true,
           "viewsCounted": 28,
           "viewsListed": 28,
@@ -4918,9 +4920,9 @@
           "recentLikes": null,
           "recentComments": null,
           "recentNote": null,
-          "viewsPerSecond": 0.000033121954625752305,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "viewsPerSecond": 0.00003312134083808068,
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "tiktok-public-profile+ytdlp",
           "error": null,
           "links": [
@@ -4948,7 +4950,7 @@
           "recentNote": "Engagement summed across 6 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 119,
@@ -5007,8 +5009,8 @@
           "recentComments": null,
           "recentNote": null,
           "viewsPerSecond": null,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "youtube-public-page",
           "error": null,
           "links": [
@@ -5035,8 +5037,8 @@
           "recentComments": null,
           "recentNote": null,
           "viewsPerSecond": null,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "x-public-profile",
           "error": null,
           "links": [
@@ -5072,8 +5074,8 @@
           "recentComments": null,
           "recentNote": null,
           "viewsPerSecond": 0.2809812293202396,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "tiktok-public-profile+ytdlp",
           "error": null,
           "links": [
@@ -5101,7 +5103,7 @@
           "recentNote": "Engagement summed across 1 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 1,
@@ -5145,7 +5147,7 @@
           "recentNote": null,
           "viewsPerSecond": null,
           "observedAt": null,
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": null,
           "error": "Instagram HTTP 429",
           "links": [
@@ -5168,8 +5170,8 @@
           "handle": "evolutionarybrandon",
           "url": "https://www.tiktok.com/@evolutionarybrandon",
           "status": "available",
-          "views": 27682,
-          "likes": 1698,
+          "views": 27685,
+          "likes": 1699,
           "comments": 180,
           "followers": 246,
           "viewsComplete": true,
@@ -5180,9 +5182,9 @@
           "recentLikes": null,
           "recentComments": null,
           "recentNote": null,
-          "viewsPerSecond": 0.011980779849768159,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "viewsPerSecond": 0.01196318305279925,
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "tiktok-public-profile+ytdlp",
           "error": null,
           "links": [
@@ -5210,7 +5212,7 @@
           "recentNote": "Engagement summed across 6 observed posts where counts are available.",
           "viewsPerSecond": null,
           "observedAt": "2026-11-23T20:54:31.673Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "instagram-profile-embed",
           "error": "Instagram HTTP 429",
           "posts": 28,
@@ -5269,8 +5271,8 @@
           "recentComments": null,
           "recentNote": null,
           "viewsPerSecond": null,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "youtube-public-page",
           "error": null,
           "links": [
@@ -5307,7 +5309,7 @@
           "recentNote": null,
           "viewsPerSecond": null,
           "observedAt": null,
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": null,
           "error": "Instagram HTTP 429; Instagram HTTP 429; Instagram HTTP 429; Instagram HTTP 429; Instagram HTTP 429",
           "links": [
@@ -5343,15 +5345,15 @@
           "followers": 20,
           "viewsComplete": true,
           "viewsCounted": null,
-          "viewsListed": 53,
+          "viewsListed": 52,
           "viewsMethod": "youtube_channel_total_views",
           "viewsNote": "Lifetime channel views from the public channel page. Lifetime channel views from the public channel page. Lifetime channel views from the public channel page. Lifetime channel views from the public channel page. Lifetime channel views from the public channel page.",
           "recentLikes": null,
           "recentComments": null,
           "recentNote": null,
           "viewsPerSecond": null,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "youtube-public-page",
           "error": null,
           "links": [
@@ -5384,7 +5386,7 @@
           "views": null,
           "likes": null,
           "comments": null,
-          "followers": 51,
+          "followers": 55,
           "viewsComplete": null,
           "viewsCounted": null,
           "viewsListed": null,
@@ -5394,8 +5396,8 @@
           "recentComments": null,
           "recentNote": null,
           "viewsPerSecond": null,
-          "observedAt": "2026-12-08T01:57:41.459Z",
-          "checkedAt": "2026-12-08T01:57:41.459Z",
+          "observedAt": "2026-12-08T03:00:12.907Z",
+          "checkedAt": "2026-12-08T03:00:12.907Z",
           "source": "facebook-public-page",
           "error": null,
           "links": [
@@ -5425,523 +5427,6 @@
     }
   ],
   "history": [
-    {
-      "checkedAt": "2026-11-30T12:06:19.238Z",
-      "accounts": {
-        "questforworldpeace": {
-          "tiktok": {
-            "views": 8123,
-            "likes": 676,
-            "comments": 43,
-            "followers": 119
-          },
-          "instagram": {
-            "views": 5617,
-            "likes": 597,
-            "comments": 87,
-            "followers": 234
-          },
-          "youtube": {
-            "views": 300
-          }
-        },
-        "questforthepeople": {
-          "instagram": {
-            "views": 1557,
-            "likes": 14,
-            "comments": 5,
-            "followers": 31
-          }
-        },
-        "questforpresident": {
-          "instagram": {
-            "views": 6042,
-            "likes": 82,
-            "comments": 13,
-            "followers": 713
-          }
-        },
-        "questforwhitehouse": {
-          "instagram": {
-            "views": 39434,
-            "likes": 141,
-            "comments": 63,
-            "followers": 93
-          }
-        },
-        "questforquest": {
-          "instagram": {
-            "views": 1714,
-            "likes": 20,
-            "comments": 5,
-            "followers": 32
-          }
-        },
-        "questfordebagle": {
-          "instagram": {
-            "views": 1917,
-            "likes": 27,
-            "comments": 7,
-            "followers": 31
-          }
-        },
-        "meetfulquest": {
-          "instagram": {
-            "views": 0,
-            "likes": 0,
-            "comments": 0,
-            "followers": 7
-          }
-        },
-        "coherencequests": {
-          "instagram": {
-            "views": 83,
-            "likes": 3,
-            "comments": 0,
-            "followers": 9
-          }
-        },
-        "earthsquests": {
-          "instagram": {
-            "views": 212,
-            "likes": 9,
-            "comments": 0,
-            "followers": 17
-          }
-        },
-        "tellscreenquest": {
-          "instagram": {
-            "views": 83,
-            "likes": 3,
-            "comments": 0,
-            "followers": 6
-          }
-        },
-        "cocreatorquest": {
-          "instagram": {
-            "views": 83,
-            "likes": 3,
-            "comments": 0,
-            "followers": 10
-          }
-        },
-        "placeboquest": {
-          "instagram": {
-            "views": 494,
-            "likes": 24,
-            "comments": 3,
-            "followers": 12
-          }
-        },
-        "arcadefunquest": {
-          "instagram": {
-            "views": 528,
-            "likes": 19,
-            "comments": 1,
-            "followers": 16
-          }
-        },
-        "arcadefunquests": {
-          "instagram": {
-            "views": 452,
-            "likes": 16,
-            "comments": 1,
-            "followers": 8
-          }
-        },
-        "uapquest": {
-          "instagram": {
-            "views": 4014,
-            "likes": 167,
-            "comments": 45,
-            "followers": 22
-          }
-        },
-        "buildnewamerica": {
-          "instagram": {
-            "views": 3775,
-            "likes": 264,
-            "comments": 30,
-            "followers": 150
-          }
-        },
-        "americavlogged": {
-          "instagram": {
-            "views": 267,
-            "likes": 2,
-            "comments": 0,
-            "followers": 2
-          }
-        },
-        "americas.love": {
-          "instagram": {
-            "views": 1505,
-            "likes": 35,
-            "comments": 2,
-            "followers": 906
-          }
-        },
-        "america.evolution": {
-          "instagram": {
-            "views": 407,
-            "likes": 42,
-            "comments": 9,
-            "followers": 101
-          }
-        },
-        "brandonconceicaopodcast": {
-          "tiktok": {
-            "views": 165,
-            "likes": 6,
-            "comments": 0,
-            "followers": 25
-          },
-          "instagram": {
-            "views": 3994,
-            "likes": 63,
-            "comments": 21,
-            "followers": 107
-          }
-        },
-        "debagle.app": {
-          "instagram": {
-            "views": 45,
-            "likes": 2,
-            "comments": 0,
-            "followers": 9
-          }
-        },
-        "extraordinaryroad": {
-          "instagram": {
-            "views": 0,
-            "likes": 0,
-            "comments": 0,
-            "followers": 13
-          }
-        },
-        "thesimplepart": {
-          "instagram": {
-            "views": 0,
-            "likes": 0,
-            "comments": 0,
-            "followers": 15
-          }
-        },
-        "clayton.financial": {
-          "tiktok": {
-            "views": 487,
-            "likes": 51,
-            "comments": 9,
-            "followers": 16
-          },
-          "instagram": {
-            "views": 13834,
-            "likes": 2080,
-            "comments": 84,
-            "followers": 4070
-          }
-        },
-        "basedlegos": {
-          "instagram": {
-            "views": 899,
-            "likes": 229,
-            "comments": 16,
-            "followers": 11116
-          }
-        },
-        "americahousenews": {
-          "instagram": {
-            "likes": 8,
-            "comments": 0,
-            "followers": 8
-          }
-        },
-        "lightmirrornews": {
-          "instagram": {
-            "views": 1901,
-            "likes": 58,
-            "comments": 5,
-            "followers": 11
-          }
-        },
-        "fakefornownews": {
-          "instagram": {
-            "views": 2654,
-            "likes": 71,
-            "comments": 5,
-            "followers": 12
-          }
-        },
-        "americaclipping": {
-          "tiktok": {
-            "views": 136,
-            "likes": 4,
-            "comments": 1,
-            "followers": 2
-          },
-          "instagram": {
-            "views": 2444,
-            "likes": 68,
-            "comments": 36,
-            "followers": 41
-          },
-          "youtube": {
-            "views": 2
-          },
-          "x": {
-            "followers": 2
-          }
-        },
-        "americahousedc": {
-          "tiktok": {
-            "views": 24138,
-            "likes": 1850,
-            "comments": 193,
-            "followers": 334
-          },
-          "instagram": {
-            "views": 23281,
-            "likes": 1703,
-            "comments": 439,
-            "followers": 598
-          },
-          "youtube": {
-            "views": 53538,
-            "followers": 47
-          },
-          "x": {
-            "followers": 4
-          }
-        },
-        "brandondebates": {
-          "tiktok": {
-            "views": 0,
-            "likes": 0,
-            "followers": 0
-          },
-          "instagram": {
-            "views": 1057,
-            "likes": 35,
-            "comments": 8,
-            "followers": 53
-          }
-        },
-        "americanhistoryfacts": {
-          "instagram": {
-            "views": 1632,
-            "likes": 33,
-            "comments": 0,
-            "followers": 21
-          }
-        },
-        "govtechvision": {
-          "instagram": {
-            "views": 6227,
-            "likes": 140,
-            "comments": 6,
-            "followers": 40
-          }
-        },
-        "crazyusafacts": {
-          "instagram": {
-            "views": 641,
-            "likes": 12,
-            "comments": 6,
-            "followers": 15
-          }
-        },
-        "politicsnthecity": {
-          "instagram": {
-            "views": 326,
-            "likes": 14,
-            "comments": 4,
-            "followers": 9
-          }
-        },
-        "civicaction101": {
-          "instagram": {
-            "views": 1915,
-            "likes": 29,
-            "comments": 3,
-            "followers": 8
-          }
-        },
-        "constitutionexplained": {
-          "instagram": {
-            "views": 373,
-            "likes": 3,
-            "comments": 5,
-            "followers": 9
-          }
-        },
-        "illuminati": {
-          "tiktok": {
-            "views": 0,
-            "likes": 0,
-            "followers": 1141
-          }
-        },
-        "sydney.thackray": {
-          "tiktok": {
-            "likes": 1700000,
-            "followers": 113300
-          },
-          "instagram": {
-            "likes": 1298,
-            "comments": 135,
-            "followers": 27952
-          },
-          "facebook": {
-            "followers": 1045
-          }
-        },
-        "brandon_conceicao": {
-          "tiktok": {
-            "views": 997618,
-            "likes": 115700,
-            "comments": 4251,
-            "followers": 11900
-          },
-          "instagram": {
-            "views": 290391,
-            "likes": 44707,
-            "comments": 2445,
-            "followers": 301426
-          },
-          "youtube": {
-            "views": 2426856,
-            "likes": 96664,
-            "followers": 19500
-          },
-          "facebook": {
-            "followers": 397121
-          }
-        },
-        "drserbyn": {
-          "tiktok": {
-            "views": 1962667,
-            "likes": 156600,
-            "comments": 15106,
-            "followers": 11800
-          },
-          "instagram": {
-            "views": 25718,
-            "likes": 1596,
-            "comments": 435,
-            "followers": 35671
-          }
-        },
-        "claytoncuteri": {
-          "tiktok": {
-            "views": 8842,
-            "likes": 13600,
-            "comments": 0,
-            "followers": 10600
-          },
-          "instagram": {
-            "views": 280084,
-            "likes": 39203,
-            "comments": 1611,
-            "followers": 643273
-          },
-          "youtube": {
-            "views": 18691662,
-            "followers": 72500
-          },
-          "x": {
-            "followers": 877
-          },
-          "facebook": {
-            "followers": 884617
-          }
-        },
-        "prophetnode": {
-          "instagram": {
-            "views": 0,
-            "likes": 0,
-            "comments": 0,
-            "followers": 1110238
-          },
-          "youtube": {
-            "views": 503966,
-            "followers": 894
-          },
-          "x": {
-            "followers": 8
-          }
-        },
-        "talktometaylor": {
-          "tiktok": {
-            "views": 931754,
-            "likes": 58000,
-            "comments": 2160,
-            "followers": 1887
-          },
-          "instagram": {
-            "views": 5743,
-            "likes": 152,
-            "comments": 38,
-            "followers": 14937
-          },
-          "youtube": {
-            "views": 1181889,
-            "followers": 3580
-          }
-        },
-        "robnelsonlive": {
-          "tiktok": {
-            "views": 1874762,
-            "likes": 180100,
-            "comments": 495,
-            "followers": 9497
-          },
-          "instagram": {
-            "views": 498,
-            "likes": 16,
-            "comments": 2,
-            "followers": 3596
-          },
-          "youtube": {
-            "views": 28437,
-            "followers": 1450
-          },
-          "x": {
-            "followers": 3181
-          }
-        },
-        "ganadelrey": {
-          "tiktok": {
-            "views": 25345536,
-            "likes": 3100000,
-            "comments": 12130,
-            "followers": 13500
-          },
-          "instagram": {
-            "likes": 216,
-            "comments": 7,
-            "followers": 1437
-          }
-        },
-        "evolutionarybrandon": {
-          "tiktok": {
-            "views": 24258,
-            "likes": 1498,
-            "comments": 168,
-            "followers": 222
-          },
-          "instagram": {
-            "views": 1417,
-            "likes": 83,
-            "comments": 15,
-            "followers": 178
-          },
-          "youtube": {
-            "views": 122,
-            "followers": 3
-          }
-        }
-      }
-    },
     {
       "checkedAt": "2026-11-30T13:28:13.208Z",
       "accounts": {
@@ -68184,6 +67669,532 @@
           },
           "facebook": {
             "followers": 51
+          }
+        }
+      }
+    },
+    {
+      "checkedAt": "2026-12-08T03:00:12.907Z",
+      "accounts": {
+        "questforworldpeace": {
+          "tiktok": {
+            "views": 8162,
+            "likes": 677,
+            "comments": 44,
+            "followers": 121
+          },
+          "instagram": {
+            "views": 5617,
+            "likes": 597,
+            "comments": 87,
+            "followers": 294
+          },
+          "youtube": {
+            "views": 11
+          }
+        },
+        "questforthepeople": {
+          "instagram": {
+            "views": 1557,
+            "likes": 14,
+            "comments": 5,
+            "followers": 31
+          }
+        },
+        "questforpresident": {
+          "instagram": {
+            "views": 6042,
+            "likes": 82,
+            "comments": 13,
+            "followers": 713
+          }
+        },
+        "questforwhitehouse": {
+          "instagram": {
+            "views": 39434,
+            "likes": 141,
+            "comments": 63,
+            "followers": 93
+          }
+        },
+        "questforquest": {
+          "instagram": {
+            "views": 1714,
+            "likes": 20,
+            "comments": 5,
+            "followers": 32
+          }
+        },
+        "questfordebagle": {
+          "instagram": {
+            "views": 1917,
+            "likes": 27,
+            "comments": 7,
+            "followers": 31
+          }
+        },
+        "meetfulquest": {
+          "instagram": {
+            "views": 0,
+            "likes": 0,
+            "comments": 0,
+            "followers": 7
+          }
+        },
+        "coherencequests": {
+          "instagram": {
+            "views": 83,
+            "likes": 3,
+            "comments": 0,
+            "followers": 9
+          }
+        },
+        "earthsquests": {
+          "instagram": {
+            "views": 212,
+            "likes": 9,
+            "comments": 0,
+            "followers": 17
+          }
+        },
+        "tellscreenquest": {
+          "instagram": {
+            "views": 83,
+            "likes": 3,
+            "comments": 0,
+            "followers": 6
+          }
+        },
+        "cocreatorquest": {
+          "instagram": {
+            "views": 83,
+            "likes": 3,
+            "comments": 0,
+            "followers": 10
+          }
+        },
+        "placeboquest": {
+          "instagram": {
+            "views": 494,
+            "likes": 24,
+            "comments": 3,
+            "followers": 12
+          }
+        },
+        "arcadefunquest": {
+          "instagram": {
+            "views": 528,
+            "likes": 19,
+            "comments": 1,
+            "followers": 16
+          }
+        },
+        "arcadefunquests": {
+          "instagram": {
+            "views": 452,
+            "likes": 16,
+            "comments": 1,
+            "followers": 8
+          }
+        },
+        "uapquest": {
+          "instagram": {
+            "views": 4014,
+            "likes": 167,
+            "comments": 45,
+            "followers": 22
+          }
+        },
+        "buildnewamerica": {
+          "instagram": {
+            "views": 3775,
+            "likes": 264,
+            "comments": 30,
+            "followers": 150
+          }
+        },
+        "americavlogged": {
+          "instagram": {
+            "views": 267,
+            "likes": 2,
+            "comments": 0,
+            "followers": 2
+          }
+        },
+        "americas.love": {
+          "instagram": {
+            "views": 1505,
+            "likes": 35,
+            "comments": 2,
+            "followers": 906
+          }
+        },
+        "america.evolution": {
+          "instagram": {
+            "views": 407,
+            "likes": 42,
+            "comments": 9,
+            "followers": 101
+          }
+        },
+        "brandonconceicaopodcast": {
+          "tiktok": {
+            "views": 198,
+            "likes": 6,
+            "comments": 0,
+            "followers": 31
+          },
+          "instagram": {
+            "views": 3994,
+            "likes": 63,
+            "comments": 21,
+            "followers": 107
+          }
+        },
+        "debagle.app": {
+          "instagram": {
+            "views": 45,
+            "likes": 2,
+            "comments": 0,
+            "followers": 9
+          }
+        },
+        "extraordinaryroad": {
+          "instagram": {
+            "views": 0,
+            "likes": 0,
+            "comments": 0,
+            "followers": 13
+          }
+        },
+        "thesimplepart": {
+          "instagram": {
+            "views": 0,
+            "likes": 0,
+            "comments": 0,
+            "followers": 15
+          }
+        },
+        "clayton.financial": {
+          "tiktok": {
+            "views": 502,
+            "likes": 51,
+            "comments": 9,
+            "followers": 16
+          },
+          "instagram": {
+            "views": 13834,
+            "likes": 2080,
+            "comments": 84,
+            "followers": 4070
+          }
+        },
+        "basedlegos": {
+          "instagram": {
+            "views": 899,
+            "likes": 229,
+            "comments": 16,
+            "followers": 11116
+          }
+        },
+        "americahousenews": {
+          "instagram": {
+            "likes": 8,
+            "comments": 0,
+            "followers": 8
+          }
+        },
+        "lightmirrornews": {
+          "instagram": {
+            "views": 1901,
+            "likes": 58,
+            "comments": 5,
+            "followers": 11
+          }
+        },
+        "fakefornownews": {
+          "instagram": {
+            "views": 2654,
+            "likes": 71,
+            "comments": 5,
+            "followers": 12
+          }
+        },
+        "americaclipping": {
+          "tiktok": {
+            "views": 140,
+            "likes": 4,
+            "comments": 1,
+            "followers": 2
+          },
+          "instagram": {
+            "views": 2444,
+            "likes": 68,
+            "comments": 36,
+            "followers": 41
+          },
+          "youtube": {
+            "views": 2
+          },
+          "x": {
+            "followers": 2
+          }
+        },
+        "americahousedc": {
+          "tiktok": {
+            "views": 138374,
+            "likes": 7331,
+            "comments": 834,
+            "followers": 1450
+          },
+          "instagram": {
+            "views": 23281,
+            "likes": 1703,
+            "comments": 439,
+            "followers": 598
+          },
+          "youtube": {
+            "views": 61726,
+            "followers": 59
+          },
+          "x": {
+            "followers": 4
+          }
+        },
+        "brandondebates": {
+          "tiktok": {
+            "views": 0,
+            "likes": 0,
+            "followers": 0
+          },
+          "instagram": {
+            "views": 1057,
+            "likes": 35,
+            "comments": 8,
+            "followers": 53
+          }
+        },
+        "americanhistoryfacts": {
+          "instagram": {
+            "views": 1632,
+            "likes": 33,
+            "comments": 0,
+            "followers": 21
+          }
+        },
+        "govtechvision": {
+          "instagram": {
+            "views": 6227,
+            "likes": 140,
+            "comments": 6,
+            "followers": 40
+          }
+        },
+        "crazyusafacts": {
+          "instagram": {
+            "views": 641,
+            "likes": 12,
+            "comments": 6,
+            "followers": 15
+          }
+        },
+        "politicsnthecity": {
+          "instagram": {
+            "views": 326,
+            "likes": 14,
+            "comments": 4,
+            "followers": 9
+          }
+        },
+        "civicaction101": {
+          "instagram": {
+            "views": 1915,
+            "likes": 29,
+            "comments": 3,
+            "followers": 8
+          }
+        },
+        "constitutionexplained": {
+          "instagram": {
+            "views": 373,
+            "likes": 3,
+            "comments": 5,
+            "followers": 9
+          }
+        },
+        "illuminati": {
+          "tiktok": {
+            "views": 0,
+            "likes": 0,
+            "followers": 1142
+          }
+        },
+        "sydney.thackray": {
+          "tiktok": {
+            "likes": 1700000,
+            "followers": 113300
+          },
+          "instagram": {
+            "likes": 1298,
+            "comments": 135,
+            "followers": 27952
+          },
+          "facebook": {
+            "followers": 1045
+          }
+        },
+        "brandon_conceicao": {
+          "tiktok": {
+            "views": 1198261,
+            "likes": 135900,
+            "comments": 4813,
+            "followers": 12800
+          },
+          "instagram": {
+            "views": 290391,
+            "likes": 44707,
+            "comments": 2445,
+            "followers": 301426
+          },
+          "youtube": {
+            "views": 2537002,
+            "likes": 100852,
+            "followers": 20300
+          },
+          "facebook": {
+            "followers": 409316
+          }
+        },
+        "drserbyn": {
+          "tiktok": {
+            "views": 1963449,
+            "likes": 156700,
+            "comments": 15649,
+            "followers": 11800
+          },
+          "instagram": {
+            "views": 25718,
+            "likes": 1596,
+            "comments": 435,
+            "followers": 35671
+          }
+        },
+        "claytoncuteri": {
+          "tiktok": {
+            "views": 9078,
+            "likes": 13600,
+            "comments": 0,
+            "followers": 10600
+          },
+          "instagram": {
+            "views": 280084,
+            "likes": 39203,
+            "comments": 1611,
+            "followers": 643273
+          },
+          "youtube": {
+            "views": 19087456,
+            "followers": 74400
+          },
+          "x": {
+            "followers": 875
+          },
+          "facebook": {
+            "followers": 918269
+          }
+        },
+        "prophetnode": {
+          "instagram": {
+            "views": 0,
+            "likes": 0,
+            "comments": 0,
+            "followers": 1110238
+          },
+          "youtube": {
+            "views": 504024,
+            "followers": 893
+          },
+          "x": {
+            "followers": 8
+          }
+        },
+        "talktometaylor": {
+          "tiktok": {
+            "views": 932247,
+            "likes": 58000,
+            "comments": 2158,
+            "followers": 1887
+          },
+          "instagram": {
+            "views": 5743,
+            "likes": 152,
+            "comments": 38,
+            "followers": 14937
+          },
+          "youtube": {
+            "views": 1182347,
+            "followers": 3580
+          }
+        },
+        "robnelsonlive": {
+          "tiktok": {
+            "views": 1875220,
+            "likes": 180100,
+            "comments": 520,
+            "followers": 9491
+          },
+          "instagram": {
+            "views": 498,
+            "likes": 16,
+            "comments": 2,
+            "followers": 3596
+          },
+          "youtube": {
+            "views": 28741,
+            "followers": 1450
+          },
+          "x": {
+            "followers": 3176
+          }
+        },
+        "ganadelrey": {
+          "tiktok": {
+            "views": 41027036,
+            "likes": 3100000,
+            "comments": 35788,
+            "followers": 13600
+          },
+          "instagram": {
+            "likes": 216,
+            "comments": 7,
+            "followers": 1437
+          }
+        },
+        "evolutionarybrandon": {
+          "tiktok": {
+            "views": 27685,
+            "likes": 1699,
+            "comments": 180,
+            "followers": 246
+          },
+          "instagram": {
+            "views": 1417,
+            "likes": 83,
+            "comments": 15,
+            "followers": 178
+          },
+          "youtube": {
+            "views": 122,
+            "followers": 3
+          }
+        },
+        "claytoncuteri_languages": {
+          "youtube": {
+            "views": 5958,
+            "followers": 20
+          },
+          "facebook": {
+            "followers": 55
           }
         }
       }
